@@ -10,6 +10,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     getAbsentStudents: (days) => ipcRenderer.invoke('get-absent-students', days),
     getWhatsAppQR: () => ipcRenderer.invoke('get-whatsapp-qr'),
     getWhatsAppStatus: () => ipcRenderer.invoke('get-whatsapp-status'),
+    logoutWhatsApp: () => ipcRenderer.invoke('logout-whatsapp'),
     updateStudent: (student) => ipcRenderer.invoke('update-student', student),
     deleteStudent: (id) => ipcRenderer.invoke('delete-student', id),
     getExams: () => ipcRenderer.invoke('get-exams'),

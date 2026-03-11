@@ -29,6 +29,7 @@ export default function Settings() {
             console.log("Received new QR via event");
             setQrCode(qr);
             setConnected(false);
+            setLoading(false);
         });
 
         const unregisterStatus = window.electronAPI.onWhatsAppStatus((status) => {
@@ -39,6 +40,7 @@ export default function Settings() {
             } else {
                 setConnected(false);
             }
+            setLoading(false);
         });
 
         return () => {
@@ -122,10 +124,14 @@ export default function Settings() {
                         </div>
 
                         <button
+                            onClick={async () => {
+                                setLoading(true);
+                                await window.electronAPI.logoutWhatsApp();
+                            }}
                             disabled={!connected}
                             className={`w-full font-bold py-3 rounded-xl transition-all border ${connected
-                                    ? 'bg-red-900/20 border-red-800 text-red-500 hover:bg-red-900/40'
-                                    : 'bg-slate-800 border-slate-700 text-slate-500 cursor-not-allowed'
+                                ? 'bg-red-900/20 border-red-800 text-red-500 hover:bg-red-900/40'
+                                : 'bg-slate-800 border-slate-700 text-slate-500 cursor-not-allowed'
                                 }`}
                         >
                             قطع الاتصال (Logout)

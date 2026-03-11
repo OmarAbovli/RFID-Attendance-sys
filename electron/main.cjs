@@ -173,6 +173,11 @@ ipcMain.handle('get-whatsapp-status', () => {
     return isConnected();
 });
 
+ipcMain.handle('logout-whatsapp', () => {
+    const { logoutWhatsApp } = require('./whatsapp.cjs');
+    return logoutWhatsApp();
+});
+
 // Weekly Reporting Handlers
 ipcMain.handle('get-weekly-analytics', () => {
     try {
