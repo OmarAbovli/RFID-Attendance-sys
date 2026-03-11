@@ -1,4 +1,4 @@
-# 🎓 English Center Management System (نظام إدارة سنتر تعليمي)
+#  English Center Management System (نظام إدارة سنتر تعليمي)
 
 A comprehensive desktop application designed for educational centers to manage students, attendance, exams, and grades, with seamless WhatsApp integration for automated notifications.
 
